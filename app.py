@@ -76,10 +76,10 @@ def main() -> None:
     with tab_qa:
         st.subheader("Ask any question over the curriculum")
         sample_queries = [
-            "What is the total number of credits for the 4-year B.Tech AI&DS degree and its category breakup?",
-            "Compare the credit value of EEC402 Project - II in the Semester VIII table vs its detailed syllabus page.",
-            "What is the exact C.A. and E.S.A. marks split for HS202 Engineering Economics?",
-            "What is the minimum attendance percentage required before receiving an FR grade?",
+            "How many total credits are there in the 4-year B.Tech AI and Data Science degree?",
+            "What is the NPTEL course ID, instructor name, and host IIT mapped to AU202 Environmental Science?",
+            "Which four specific CNN architectures are taught in the 'Neural Networks Architectures for Data Analysis' elective?",
+            "Is 75% the minimum attendance required before getting an FR grade, or is it 80%?",
         ]
         cols = st.columns(2)
         selected_sample = None

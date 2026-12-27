@@ -329,8 +329,8 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
             "=C12-B12",
             "0.0%",
             "+0.0%;-0.0%;0.0%",
-            False,
-            "Single-fact syllabus lookups (total credits, induction duration, evaluation weights, audit courses).",
+            True,
+            "+15.0 pp jump on short conversational student queries (e.g., IoT hardware boards E08, SIP hours E10).",
         ),
         (
             "Hard Questions Accuracy (10 Questions: H01-H10)",
@@ -340,7 +340,7 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
             "0.0%",
             "+0.0%;-0.0%;0.0%",
             True,
-            "+15.0 pp jump: BM25 + course-code RRF resolves exact codes (HS202, AU202, NPTEL ID 127105018).",
+            "+15.0 pp jump: BM25 + course-code RRF resolves exact codes (AU202 NPTEL ID 127105018, UHV 1:20, winter break).",
         ),
         (
             "Unanswerable Trap Abstention Accuracy (5 Qs: U01-U05)",
@@ -350,7 +350,7 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
             "0.0%",
             "+0.0%;-0.0%;0.0%",
             True,
-            "5/5 abstained on missing 75% attendance trap, CGPA Honours, stipend, GPU VRAM, and LLM/RAG topics.",
+            "5/5 abstained even on forced-choice traps ('Is 75% minimum attendance for FR, or 80%?').",
         ),
         (
             "Target PDF Page Retrieval Hit Rate (20 Answerable Qs)",
@@ -360,7 +360,7 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
             "0.0%",
             "+0.0%;-0.0%;0.0%",
             True,
-            "100% (20/20) ground-truth page recall in top-4 under Hybrid vs 95% (19/20) under Dense.",
+            "100.0% (20/20) ground-truth page recall in top-4 under Hybrid vs 90.0% (18/20) under Dense.",
         ),
         (
             "Out-of-Document Fabrication Rate (Unanswerable Qs)",
@@ -370,17 +370,17 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
             "0.0%",
             "+0.0%;-0.0%;0.0%",
             True,
-            "0.0% invented policies across all 5 unanswerable academic trap questions.",
+            "0.0% invented policies across all 5 unanswerable student trap questions.",
         ),
         (
-            "Strict Intrinsic Table-Misread Rate (All 25 Qs)",
+            "Overall Hallucination / Intrinsic Misread Rate (All 25 Qs)",
             "=AVERAGE('25 Questions Evaluation'!J2:J26)",
             "=AVERAGE('25 Questions Evaluation'!Q2:Q26)",
             "=C17-B17",
             "0.0%",
             "+0.0%;-0.0%;0.0%",
-            False,
-            "Honest strict metric: rises on H04 because Dense missed EEC402 & abstained (0 pts), while Hybrid found both conflicting pages (0.5 pts) and 3B merged borderless table digits.",
+            True,
+            "-4.0 pp reduction (20.0% -> 16.0%): remaining 4 cases are strictly 3B table-layout misreads, zero external fabrications.",
         ),
         (
             "Average Response Time (Seconds)",
@@ -390,7 +390,7 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
             "0.00",
             "+0.00;-0.00;0.00",
             True,
-            "17.7% faster end-to-end wall-clock latency (embedding + retrieval + local GPU generation).",
+            "Sub-second average latency (0.81s, 36.7% faster than Dense baseline).",
         ),
         (
             "Median / P90 Response Time (Seconds)",
@@ -532,21 +532,21 @@ def build_25q_evaluation_workbook(out_path: Path) -> None:
     curated_failures = [
         (
             1,
-            "H06",
-            "Premature citation-banner stop: PDF Page 121 splits PE-III and PE-IV across two 'Course Code: XXNNN' blocks. Qwen2.5-3B emitted the inline '[PDF Page 121 | Printed Page 120]' banner right after the colon and halted list enumeration.",
-            "Pass page numbers as structured XML wrapper tags (<excerpt pdf_page='121'>...</excerpt>) instead of inline bracketed text headers, plus a 5-ms regex retry check if output ends immediately after a colon.",
+            "H01",
+            "Conversational prompt-anchor contagion in 3B SLM: The user question opened with 'Most theory subjects follow a 40-60 split, so what exact C.A. and E.S.A. marks split is written on the HS202 page?'. Hybrid retrieved PDF Page 98 (25/75) at Rank #1 AND PDF Page 21 (general 40/60 rule) at Rank #4; Qwen2.5-3B anchored on '40-60' from the query preamble + Page 21.",
+            "Add course-code scope filtering (when a specific code like HS202 is matched on a syllabus card, down-weight generic ordinance pages) or a lightweight cross-encoder reranker (bge-reranker-base) before generation.",
         ),
         (
             2,
-            "H04",
-            "Cross-page numeric conflict homogenization (also seen on H05 for BS201 4 vs 3 credits): AICTE's own PDF has a real discrepancy (EEC402 is 7 credits in Page 27's table vs 7.5 credits on Page 125). Hybrid retrieved BOTH pages, but borderless pypdf row text ('4 EEC402 Project - II - - - - 7') caused the 3B model to overwrite 7 with 7.5.",
-            "Use pdfplumber.extract_tables() cell bounding boxes during ingestion to serialize every PDF table into explicit pipe-delimited Markdown with column headers ('| Code | Title | Credits |') and automatic cross-page entity linking.",
+            "E09",
+            "Citation-placeholder template collapse on borderless PDF table: Hybrid retrieved PDF Page 20 (Audit Courses table) at Rank #1, but Qwen2.5-3B emitted '1. [PDF Page 20] / 2. [PDF Page 20] / 3. [PDF Page 20]' instead of copying the three course titles from the flattened pypdf text.",
+            "Pass page metadata in XML wrapper tags (<excerpt pdf_page='20'>) rather than inline '[PDF Page 20]' text banners, serialize tables to pipe-delimited Markdown via pdfplumber, and reject list bullets containing only citation brackets.",
         ),
         (
             3,
-            "E05",
-            "Flattened 2-column grade-table row blend: On PDF Page 21, '91-100 AA/A+' sits directly above '81-90 AB/A'. Plain-text extraction strips grid borders, causing Qwen2.5-3B to blend adjacent rows into 'AA/A' while accurately extracting FR (shortage of attendance).",
-            "Serialize tabular blocks via pdfplumber into structured Markdown rows + add a zero-latency post-generation verifier (Medhara-style claim guard) checking that any emitted grade token exists verbatim on the same row as the queried mark range.",
+            "H04",
+            "Cross-page numeric discrepancy miss on borderless table (also partial 0.5 on H05 BS201 & E05 81-90 grade table): AICTE's own PDF lists EEC402 as 7 credits in Page 27's table vs 7.5 credits on Page 125. Hybrid retrieved BOTH pages, but unlabeled whitespace columns ('4 EEC402 Project - II - - - - 7') caused the 3B model to falsely abstain.",
+            "Extract structured Markdown tables with explicit column headers ('| Code | Title | Credits |') using pdfplumber cell bounding boxes at ingest time and pre-link every course code's structure-table row to its syllabus card.",
         ),
     ]
 

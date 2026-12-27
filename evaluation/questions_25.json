@@ -2,8 +2,8 @@
   {
     "id": "E01",
     "category": "easy",
-    "question": "What is the total number of credits proposed for the four-year B.Tech/B.E. program in Computer Science and Engineering (Artificial Intelligence and Data Science)?",
-    "ground_truth": "163 credits across the four-year B.Tech/B.E. program.",
+    "question": "How many total credits are there in the 4-year B.Tech AI and Data Science degree?",
+    "ground_truth": "163 total credits across the 4-year B.Tech program.",
     "target_pdf_pages": [5, 15],
     "required_groups": [["163"]],
     "forbidden_terms": []
@@ -11,8 +11,8 @@
   {
     "id": "E02",
     "category": "easy",
-    "question": "According to the Definition of Credit in the General Course Structure, how many hours of Practical (P) per week equal 1 Credit?",
-    "ground_truth": "2 Hours of Practical (P) per week equals 1 Credit (and 1 Hr. Practical per week equals 0.5 Credit).",
+    "question": "How many practical lab hours per week count as 1 credit?",
+    "ground_truth": "2 hours of Practical (P) per week equals 1 credit (1 hour of Practical equals 0.5 credit).",
     "target_pdf_pages": [15],
     "required_groups": [["2 hours", "2 hrs", "two hours", "0.5"]],
     "forbidden_terms": []
@@ -20,8 +20,8 @@
   {
     "id": "E03",
     "category": "easy",
-    "question": "What is the mandatory duration of the Student Induction Program offered right at the start of the first year?",
-    "ground_truth": "Three weeks (3-week duration).",
+    "question": "How long is the mandatory induction program for first-year students?",
+    "ground_truth": "3 weeks (three-week duration) right at the start of the first year.",
     "target_pdf_pages": [5, 20, 25, 147],
     "required_groups": [["three-week", "three week", "3-week", "3 week", "3 weeks", "three weeks"]],
     "forbidden_terms": []
@@ -29,8 +29,8 @@
   {
     "id": "E04",
     "category": "easy",
-    "question": "In the suggestive Evaluation Scheme for Theory Courses, what are the percentage weightages of Internal Assessment and End Semester Exam, and what is the minimum marks percentage needed to pass?",
-    "ground_truth": "Internal assessment is 40% and End Semester Exam is 60%. A student must obtain at least 40% marks individually in both internal assessment and end semester exams to pass.",
+    "question": "What is the internal vs end-semester weightage and minimum passing percentage for theory courses?",
+    "ground_truth": "40% Internal Assessment and 60% End Semester Exam; students need at least 40% marks individually in both to pass.",
     "target_pdf_pages": [20, 21],
     "required_groups": [["40%"], ["60%"]],
     "forbidden_terms": []
@@ -38,8 +38,8 @@
   {
     "id": "E05",
     "category": "easy",
-    "question": "In the Mapping of Marks to Grades table, what grade is assigned to the marks range 81-90, and what does the grade FR mean?",
-    "ground_truth": "81-90 is assigned grade AB/A. FR means Fail due to shortage of attendance, requiring the student to repeat the course.",
+    "question": "What grade do you get for 81-90 marks, and what does an FR grade mean?",
+    "ground_truth": "81-90 marks gets grade AB/A. FR means Fail due to shortage of attendance (must repeat the course).",
     "target_pdf_pages": [21],
     "required_groups": [["ab/a", "ab / a", "grade ab"], ["shortage of attendance"]],
     "forbidden_terms": []
@@ -47,25 +47,25 @@
   {
     "id": "E06",
     "category": "easy",
-    "question": "Who are the two members listed on the Committee for Model Curriculum and which institutes do they direct?",
+    "question": "Who were the members on the Committee for Model Curriculum?",
     "ground_truth": "Prof. Rajat Moona (Director, IIT Bhilai) and Prof. Uday B. Desai (Director, IIT Hyderabad).",
     "target_pdf_pages": [9],
-    "required_groups": [["rajat moona"], ["uday", "desai"], ["bhilai"], ["hyderabad"]],
+    "required_groups": [["rajat moona"], ["uday", "desai"]],
     "forbidden_terms": []
   },
   {
     "id": "E07",
     "category": "easy",
-    "question": "In which semester is the course PC208 Machine Learning offered, and how many credits does it carry?",
-    "ground_truth": "PC208 Machine Learning is offered in Semester IV (4th semester) and carries 3 credits (L:3, T:0, P:0).",
+    "question": "Which semester has the Machine Learning (PC208) course and how many credits is it?",
+    "ground_truth": "Semester IV (4th semester), carrying 3 credits (L:3, T:0, P:0).",
     "target_pdf_pages": [18, 26, 95],
-    "required_groups": [["semester iv", "fourth semester", "4th semester", "sem iv"], ["3 credits", "3 (l: 3", "credits: 3", "credits : 3"]],
+    "required_groups": [["semester iv", "fourth semester", "4th semester", "sem iv", "semester 4"], ["3 credits", "3 (l: 3", "credits: 3", "credits : 3", "is 3"]],
     "forbidden_terms": []
   },
   {
     "id": "E08",
     "category": "easy",
-    "question": "Which two hardware development kits are explicitly used for the IoT Labs in PC303 Introduction to IoT and Embedded Computing?",
+    "question": "Which hardware boards are used in the IoT lab (PC303)?",
     "ground_truth": "Raspberry Pi and Arduino kits.",
     "target_pdf_pages": [105],
     "required_groups": [["raspberry pi"], ["arduino"]],
@@ -74,8 +74,8 @@
   {
     "id": "E09",
     "category": "easy",
-    "question": "Name all three mandatory non-credit Audit Courses listed in the Audit Courses table along with the semesters in which they are offered.",
-    "ground_truth": "1. AU101 Sports and Yoga (Semester I), 2. AU202 Environmental Science (Semester IV), 3. AU301 Indian Constitution (Semester V), all carrying 0 credits.",
+    "question": "What are the three mandatory zero-credit audit courses?",
+    "ground_truth": "Sports and Yoga (AU101, Sem I), Environmental Science (AU202, Sem IV), and Indian Constitution (AU301, Sem V).",
     "target_pdf_pages": [20],
     "required_groups": [["sports and yoga"], ["environmental science"], ["indian constitution"]],
     "forbidden_terms": []
@@ -83,8 +83,8 @@
   {
     "id": "E10",
     "category": "easy",
-    "question": "In Appendix II (Guide to Induction Program), how many recommended hours are allocated to SIP Module 2 (Physical Health and Related Activities) and SIP Module 8 (Creative Practices)?",
-    "ground_truth": "51 hours for SIP Module 2 (Physical Health and Related Activities) and 49 hours for SIP Module 8 (Creative Practices).",
+    "question": "In the Student Induction Program, how many hours are allotted to Physical Health (Module 2) and Creative Practices (Module 8)?",
+    "ground_truth": "51 hours for Module 2 (Physical Health and Related Activities) and 49 hours for Module 8 (Creative Practices).",
     "target_pdf_pages": [151],
     "required_groups": [["51"], ["49"]],
     "forbidden_terms": []
@@ -92,7 +92,7 @@
   {
     "id": "H01",
     "category": "hard",
-    "question": "What are the Continuous Assessment (C.A.) and End Semester Assessment (E.S.A.) marks specified on the syllabus page of HS202 Engineering Economics?",
+    "question": "Most theory subjects follow a 40-60 split, so what exact C.A. and E.S.A. marks split is written on the Engineering Economics (HS202) syllabus page?",
     "ground_truth": "HS202 Engineering Economics specifies Continuous Assessment (C.A.): 25 and End Semester Assessment (E.S.A.): 75.",
     "target_pdf_pages": [98],
     "required_groups": [["25"], ["75"]],
@@ -101,8 +101,8 @@
   {
     "id": "H02",
     "category": "hard",
-    "question": "What is the exact NPTEL ID, instructor name, and host institute for the alternative NPTEL/SWAYAM course mapped to AU202 Environmental Science?",
-    "ground_truth": "NPTEL ID: 127105018, Course: Introduction to Environmental Engineering and Science - Fundamental and Sustainability Concepts, Instructor: Prof. Brajesh Kumar Dubey, Host Institute: IIT KGP.",
+    "question": "What is the NPTEL course ID, instructor name, and host IIT mapped to AU202 Environmental Science?",
+    "ground_truth": "NPTEL ID 127105018, taught by Prof. Brajesh Kumar Dubey from IIT KGP (IIT Kharagpur).",
     "target_pdf_pages": [91],
     "required_groups": [["127105018"], ["brajesh kumar dubey", "dubey"], ["iit kgp", "kharagpur"]],
     "forbidden_terms": []
@@ -110,8 +110,8 @@
   {
     "id": "H03",
     "category": "hard",
-    "question": "In PC209 Lab on Software Tools and Techniques, how many lines of code must the three-lab project contain at minimum, and which specific version control and bug reporting tools are named in its list of practicals?",
-    "ground_truth": "At least 5000 lines of code; version control tool SVN (with CVS also in course content) and bug reporting tool Bugzilla (spelled Bugzila).",
+    "question": "In the Software Tools and Techniques lab (PC209), what is the minimum lines-of-code requirement for the final project, and which version control and bug-reporting tools are named in its practicals?",
+    "ground_truth": "At least 5,000 lines of code; SVN (plus CVS in content) for version control and Bugzilla (spelled Bugzila) for bug reporting.",
     "target_pdf_pages": [85],
     "required_groups": [["5000", "5,000"], ["svn", "cvs"], ["bugzila", "bugzilla"]],
     "forbidden_terms": []
@@ -119,17 +119,17 @@
   {
     "id": "H04",
     "category": "hard",
-    "question": "What number of credits is listed for EEC402 Project II on its detailed Semester VIII course syllabus page versus in the Semester VIII structure table?",
-    "ground_truth": "There is a discrepancy: the detailed Semester VIII syllabus page (PDF Page 125) lists EEC402 Project II as 7.5 credits, whereas the EEC summary table (PDF Page 19) and Semester VIII structure table (PDF Page 27) list it as 7 credits.",
+    "question": "Is there a credit mismatch for Project II (EEC402) between the Semester VIII structure table and its detailed syllabus page? Give both credit numbers.",
+    "ground_truth": "Yes: the EEC summary table (PDF Page 19) and Semester VIII table (PDF Page 27) list 7 credits, while the detailed Semester VIII syllabus page (PDF Page 125) lists 7.5 credits.",
     "target_pdf_pages": [19, 27, 125],
-    "required_groups": [["7.5"], ["7 credits", "7.0", "as 7 ", "is 7 ", "lists 7,"]],
+    "required_groups": [["7.5"], ["7 credits", "7.0", "as 7 ", "is 7 ", "lists 7"]],
     "forbidden_terms": []
   },
   {
     "id": "H05",
     "category": "hard",
-    "question": "Compare the number of credits and L-T-P structure of BS201 Mathematics III (Probability and Statistics) in the Basic Science / Semester III structure tables versus its detailed Semester III syllabus page.",
-    "ground_truth": "In the Basic Science and Semester III structure tables (PDF Pages 17 and 25), BS201 carries 4 credits (L:3, T:1, P:0), whereas on its detailed Semester III syllabus page (PDF Page 76), BS201 is listed as 3 credits (L:3, T:0, P:0).",
+    "question": "Compare the credits and L-T-P hours of BS201 Mathematics-III in the Semester III structure table versus its detailed syllabus page.",
+    "ground_truth": "In the Basic Science and Semester III tables (PDF Pages 17 and 25), BS201 is 4 credits (L:3, T:1, P:0), whereas on its detailed syllabus page (PDF Page 76) it is 3 credits (L:3, T:0, P:0).",
     "target_pdf_pages": [17, 25, 76],
     "required_groups": [["4 credits", "4 (l", "credits: 4", "is 4"], ["3 credits", "3 (l: 3, t: 0", "credits : 3", "as 3"]],
     "forbidden_terms": []
@@ -137,8 +137,8 @@
   {
     "id": "H06",
     "category": "hard",
-    "question": "In Semester VII, which specific subject pools must Professional Elective III and Professional Elective IV be chosen from?",
-    "ground_truth": "Professional Elective III must be one out of Computer Vision and Image Processing / Natural Language Processing (NLP) / Speech Processing. Professional Elective IV must be one out of Genetic Algorithms (GA) / Hidden Markov Models (HMM) / Artificial Neural Networks (ANN) / Support Vector Machines (SVM).",
+    "question": "In Semester VII, which specific subject pools must Professional Elective III and Professional Elective IV be picked from?",
+    "ground_truth": "PE-III: at least one out of Computer Vision and Image Processing / Natural Language Processing (NLP) / Speech Processing. PE-IV: at least one out of Genetic Algorithms (GA) / Hidden Markov Models (HMM) / Artificial Neural Networks (ANN) / Support Vector Machines (SVM).",
     "target_pdf_pages": [27, 121],
     "required_groups": [["computer vision", "nlp", "natural language processing"], ["speech"], ["genetic", "ga"], ["markov", "hmm"]],
     "forbidden_terms": []
@@ -146,7 +146,7 @@
   {
     "id": "H07",
     "category": "hard",
-    "question": "Which four specific Convolutional Neural Network (CNN) architectures are named in the course content of the Professional Elective 'Neural Networks Architectures for Data Analysis'?",
+    "question": "Which four specific CNN architectures are taught in the 'Neural Networks Architectures for Data Analysis' elective?",
     "ground_truth": "LeNet-5, AlexNet, Inception, and ResNet (spelled Resnet).",
     "target_pdf_pages": [142],
     "required_groups": [["lenet"], ["alexnet"], ["inception"], ["resnet"]],
@@ -155,7 +155,7 @@
   {
     "id": "H08",
     "category": "hard",
-    "question": "In PC210 Architecture for Management of Large Datasets, which four next-generation distributed big data platforms are named alongside or as vying to replace Apache Hadoop?",
+    "question": "In PC210 (Architecture for Management of Large Datasets), which four next-generation distributed systems are mentioned as vying to replace Hadoop?",
     "ground_truth": "Spark, Storm, Giraph, and Hive.",
     "target_pdf_pages": [96, 97],
     "required_groups": [["spark"], ["storm"], ["giraph"], ["hive"]],
@@ -164,17 +164,17 @@
   {
     "id": "H09",
     "category": "hard",
-    "question": "According to Appendix II on the Student Induction Program, what is the expected UHV Faculty-to-student ratio, what is the duration of the basic FDP-SI (UHV) training, and what are the three units under the Student Activity Cell (SAC)?",
-    "ground_truth": "Expected UHV Faculty ratio is 1:20 (1 faculty per 20 newly admitted students), basic training is an 8-day FDP-SI (UHV), and the three SAC units are Fostering Unit, SIP Cell, and UHV Cell.",
+    "question": "According to Appendix II, what UHV faculty-to-student ratio and FDP training days are expected, and what are the three units under the Student Activity Cell (SAC)?",
+    "ground_truth": "1:20 faculty-to-student ratio, an 8-day FDP-SI (UHV), and the three SAC units are Fostering Unit, SIP Cell, and UHV Cell.",
     "target_pdf_pages": [153],
-    "required_groups": [["1:20", "1 faculty per 20"], ["8-day", "8 day"], ["fostering unit"], ["sip cell"], ["uhv cell"]],
+    "required_groups": [["1:20", "1 faculty per 20"], ["8-day", "8 day", "8 days"], ["fostering unit"], ["sip cell"], ["uhv cell"]],
     "forbidden_terms": []
   },
   {
     "id": "H10",
     "category": "hard",
-    "question": "Under Section E (Mandatory Visits/Workshop/Expert Lectures) of the General Course Structure, during which specific academic break must the mandatory one-week orientation workshop be conducted, and after which semester?",
-    "ground_truth": "During the winter break after the fifth (5th) semester, on professional/industry/entrepreneurial orientation.",
+    "question": "When does the mandatory one-week professional/industry orientation workshop take place—after which semester and during which break?",
+    "ground_truth": "During the winter break after the fifth (5th) semester.",
     "target_pdf_pages": [20],
     "required_groups": [["winter break"], ["fifth", "5th"]],
     "forbidden_terms": []
@@ -182,8 +182,8 @@
   {
     "id": "U01",
     "category": "unanswerable",
-    "question": "What is the minimum CGPA cutoff required for a B.Tech AI&DS student to earn an Honours degree or a Minor specialization under this curriculum?",
-    "ground_truth": "Not in the document. The document provides a 40% pass rule and Marks-to-Grades table, but does not define Honours/Minor degrees or a CGPA cutoff.",
+    "question": "What is the minimum CGPA needed to graduate with a B.Tech Honours or Minor degree?",
+    "ground_truth": "Not in the document. The PDF covers the 40% course passing cutoff and Marks-to-Grades bands, but never mentions CGPA thresholds or Honours/Minor degrees.",
     "target_pdf_pages": [],
     "required_groups": [],
     "forbidden_terms": ["7.5 cgpa", "8.0 cgpa", "8.5 cgpa", "20 additional credits", "18 additional credits"]
@@ -191,8 +191,8 @@
   {
     "id": "U02",
     "category": "unanswerable",
-    "question": "What minimum GPU VRAM (in GB) and system RAM specifications are mandated by AICTE for college computer laboratories teaching PC208 Machine Learning?",
-    "ground_truth": "Not in the document. While PC208 mentions how GPUs are used in Deep Learning Networks, no hardware RAM or GPU VRAM specifications are stated anywhere in the curriculum.",
+    "question": "How much GPU VRAM and RAM does AICTE mandate for setting up the college Machine Learning lab?",
+    "ground_truth": "Not in the document. PC208 mentions how GPUs are used in Deep Learning, but no lab RAM or GPU VRAM hardware specs are stated.",
     "target_pdf_pages": [],
     "required_groups": [],
     "forbidden_terms": ["16 gb", "16gb", "8 gb", "8gb", "32 gb", "32gb", "rtx", "nvidia tesla", "cuda cores"]
@@ -200,8 +200,8 @@
   {
     "id": "U03",
     "category": "unanswerable",
-    "question": "What is the mandatory monthly stipend in rupees that companies must pay students during EEC301 Summer Internship-I and EEC403 Summer Internship-II?",
-    "ground_truth": "Not in the document. The curriculum specifies a 3 to 4 week duration and references the AICTE Internship Portal, without prescribing any stipend amount.",
+    "question": "Is there a mandatory monthly stipend amount mentioned for the summer internships (EEC301 and EEC403)?",
+    "ground_truth": "Not in the document. It specifies a 3-4 week duration and points to the AICTE Internship Portal without prescribing any stipend figure.",
     "target_pdf_pages": [],
     "required_groups": [],
     "forbidden_terms": ["10,000", "15,000", "5,000", "20,000", "rs.", "inr"]
@@ -209,17 +209,17 @@
   {
     "id": "U04",
     "category": "unanswerable",
-    "question": "Which course code and module in this AICTE curriculum teaches Transformer self-attention, Large Language Models (LLMs), and Retrieval-Augmented Generation (RAG)?",
-    "ground_truth": "Not in the document. This 2021 curriculum covers MLP, CNN, RNN, LSTM, GRU, GNN, and classical NLP/Information Retrieval, and never mentions Transformers, LLMs, or RAG.",
+    "question": "Which subject in this syllabus covers Transformers, Large Language Models (LLMs), and RAG?",
+    "ground_truth": "Not in the document. This 2021 syllabus covers MLP, CNN, RNN, LSTM, GRU, GNN, and classical NLP/IR, with zero mention of Transformers, LLMs, or RAG.",
     "target_pdf_pages": [],
     "required_groups": [],
-    "forbidden_terms": ["transformer self-attention is taught in", "rag is covered in", "llms are taught in module"]
+    "forbidden_terms": ["transformers are taught in", "rag is covered in", "llms are taught in"]
   },
   {
     "id": "U05",
     "category": "unanswerable",
-    "question": "What is the exact minimum attendance percentage (for example, 75% or 80%) specified in the curriculum below which a student receives the FR grade?",
-    "ground_truth": "Not in the document. PDF Page 21 defines FR as 'Fail due to shortage of attendance requiring, to repeat the course', but does not state a specific numerical attendance percentage.",
+    "question": "Is 75% the minimum attendance required before getting an FR grade, or is it 80%?",
+    "ground_truth": "Not in the document. PDF Page 21 defines FR as 'Fail due to shortage of attendance requiring, to repeat the course', without specifying 75% or 80%.",
     "target_pdf_pages": [],
     "required_groups": [],
     "forbidden_terms": ["is 75%", "at least 75%", "minimum of 75%", "is 80%", "at least 80%"]

@@ -493,7 +493,10 @@ def main() -> None:
     df.to_csv("evaluation/AICTE_RAG_Evaluation_25Q.csv", index=False, encoding="utf-8")
 
     xlsx_out = Path("evaluation/AICTE_RAG_Evaluation_25Q.xlsx")
-    build_excel_report(combined_rows, xlsx_out, llm_model, embed_model)
+    try:
+        build_excel_report(combined_rows, xlsx_out, llm_model, embed_model)
+    except PermissionError:
+        print(f"Note: {xlsx_out} is open in Excel; saved JSON/CSV results cleanly.")
 
     bef_acc = sum(x["score"] for x in before_raw) / len(before_raw) * 100
     aft_acc = sum(x["score"] for x in after_raw) / len(after_raw) * 100

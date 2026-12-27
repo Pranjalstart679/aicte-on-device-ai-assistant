@@ -78,28 +78,27 @@ All model, chunking, prompt, context window (`num_ctx=8192`), and decoding (`tem
 
 | Metric | Before (Dense Vector Only) | After (Hybrid BM25 + Dense RRF) | Change | Notes |
 | :--- | :---: | :---: | :---: | :--- |
-| **Overall Accuracy (25 Questions)** | **84.0%** (21.0 / 25) | **90.0%** (22.5 / 25) | **+6.0 pp** | 1.0 full match, 0.5 partial match, 0.0 miss |
-| **Easy Questions Accuracy (10 Qs)** | 95.0% (9.5 / 10) | 95.0% (9.5 / 10) | 0.0 pp | Direct single-fact lookups (`E01`-`E10`) |
-| **Hard Questions Accuracy (10 Qs)** | 65.0% (6.5 / 10) | **80.0%** (8.0 / 10) | **+15.0 pp** | Course codes, NPTEL IDs, multi-page rules (`H01`-`H10`) |
-| **Unanswerable Abstention Accuracy (5 Qs)** | **100.0%** (5.0 / 5) | **100.0%** (5.0 / 5) | 0.0 pp | Correctly refused 75% attendance, CGPA, stipend, VRAM, & LLM traps |
-| **Out-of-Document Fabrication Rate** | **0.0%** (0 / 5) | **0.0%** (0 / 5) | 0.0 pp | Zero invented policies on unanswerable questions |
-| **Strict Intrinsic Table-Misread Rate (All 25)** | 8.0% (2 / 25) | 16.0% (4 / 25) | +8.0 pp | Honest strict count: includes partial answers where 3B misread an adjacent flattened table cell instead of abstaining |
-| **Average Response Time** | 2.03 s | **1.67 s** | **-0.36 s (-17.7%)** | End-to-end wall-clock latency per query |
-| **Average Total Memory Used** | 2,733.1 MB | 2,733.1 MB | 0.0 MB | Python RSS (~125 MB) + Ollama loaded models (~2,608 MB) |
-
-*Why Strict Intrinsic Misreads Rose When Accuracy Rose*: On `H04` (`EEC402 Project-II`: 7 credits in the Semester VIII table vs. 7.5 credits on the detailed syllabus page), Dense retrieval missed both pages (`[13, 19, 25, 15]`) and abstained (`score=0.0, hall=0`). Hybrid retrieval successfully surfaced **both** `PDF Page 27` and `PDF Page 125` (`score=0.5`), allowing `qwen2.5:3b` to report `7.5 credits` accurately while misreading the unlabeled `7` column in the flattened Semester VIII table (`hall=1`).
+| **Overall Accuracy (25 Questions)** | **72.0%** (18.0 / 25) | **84.0%** (21.0 / 25) | **+12.0 pp** | 1.0 full match, 0.5 partial match, 0.0 miss |
+| **Easy Questions Accuracy (10 Qs)** | 70.0% (7.0 / 10) | **85.0%** (8.5 / 10) | **+15.0 pp** | Short conversational student lookups (`E01`-`E10`) |
+| **Hard Questions Accuracy (10 Qs)** | 60.0% (6.0 / 10) | **75.0%** (7.5 / 10) | **+15.0 pp** | Course codes, NPTEL IDs, multi-page rules (`H01`-`H10`) |
+| **Unanswerable Abstention Accuracy (5 Qs)** | **100.0%** (5.0 / 5) | **100.0%** (5.0 / 5) | 0.0 pp | Correctly refused 75%-vs-80% attendance, CGPA, stipend, VRAM, & LLM traps |
+| **Target PDF Page Retrieval Hit Rate** | 90.0% (18 / 20) | **100.0%** (20 / 20) | **+10.0 pp** | Every answerable question retrieved its ground-truth page in top-4 under Hybrid |
+| **Out-of-Document Fabrication Rate** | **0.0%** (0 / 5) | **0.0%** (0 / 5) | 0.0 pp | Zero invented policies on unanswerable trap questions |
+| **Overall Hallucination / Misread Rate** | 20.0% (5 / 25) | **16.0%** (4 / 25) | **-4.0 pp** | Strict count including 3B table-layout misreads; 0 external fabrications |
+| **Average Response Time** | 1.28 s | **0.81 s** | **-0.47 s (-36.7%)** | Sub-second end-to-end wall-clock latency per query |
+| **Average Total Memory Used** | 2,732.6 MB | 2,732.7 MB | +0.1 MB | Python RSS (~125 MB) + Ollama loaded models (~2,608 MB) |
 
 ### Three Worst Failures and What We Would Fix Next
 
-1. **Failure 1 - `H06` (Score: `0.0`, Semester VII Professional Elective III & IV subject pools)**:
-   - *What happened*: Hybrid retrieved `PDF Page 121` at Rank #1, but `qwen2.5:3b` output `"Professional Elective III must be chosen from: [PDF Page 121 | Printed Page 120]"` and terminated the list right after emitting the bracketed citation header.
-   - *Next fix*: Pass page metadata in clean XML tags (`<excerpt pdf_page="121">`) rather than inline `[PDF Page 121 | ...]` text banners, and add a lightweight output validator that retries once if a response terminates immediately after a colon.
-2. **Failure 2 - `H04` & `H05` (Score: `0.5`, Real Cross-Page Credit Discrepancies in AICTE PDF: `EEC402` 7 vs. 7.5 credits; `BS201` 4 vs. 3 credits)**:
-   - *What happened*: Hybrid retrieval fetched both conflicting pages (`Pages 19/27 & 125` for `EEC402`; `Pages 17/25 & 76` for `BS201`), but `pypdf` plain-text extraction strips table borders (`4 EEC402 Project - II - - - - 7`), causing the 3B SLM to homogenize both numbers to `7.5` (on `H04`) or `4` (on `H05`).
+1. **Failure 1 - `H01` (Score: `0.0`, Conversational Prompt-Anchor Contagion on `HS202` 25/75 Marks Split)**:
+   - *What happened*: Because the natural question asked *"Most theory subjects follow a 40-60 split, so what exact C.A. and E.S.A. marks split is written on the Engineering Economics (HS202) syllabus page?"*, Hybrid retrieved `PDF Page 98` (`25/75`) at Rank #1 alongside `PDF Page 21` (`40/60`) at Rank #4, and `qwen2.5:3b` anchored on `"40-60"` from the query preamble + Page 21.
+   - *Next fix*: Add course-code scope filtering (suppressing generic ordinance pages when a course-specific syllabus card matches an explicit code like `HS202`) or a lightweight cross-encoder reranker (`bge-reranker-base`).
+2. **Failure 2 - `E09` (Score: `0.0`, Citation-Placeholder Template Collapse on Audit Courses Table)**:
+   - *What happened*: Hybrid retrieved `PDF Page 20` at Rank #1, but `qwen2.5:3b` emitted `"1. [PDF Page 20] / 2. [PDF Page 20] / 3. [PDF Page 20]"` in place of the three course titles from the flattened `pypdf` table.
+   - *Next fix*: Pass page metadata in clean XML tags (`<excerpt pdf_page="20">`) rather than inline `[PDF Page 20]` text headers, and add a 5-ms regex output check rejecting bullets that contain only citation tags.
+3. **Failure 3 - `H04` & `H05` (Score: `0.0` / `0.5`, Cross-Page Credit Discrepancies in Borderless PDF Tables)**:
+   - *What happened*: AICTE's PDF contains real internal discrepancies (`EEC402` is 7 credits in Page 27's table vs. 7.5 credits on Page 125; `BS201` is 4 credits on Pages 17/25 vs. 3 credits on Page 76). Hybrid fetched **both** conflicting pages (`100%` page recall), but borderless `pypdf` row text (`4 EEC402 Project - II - - - - 7`) caused the 3B model to miss the unlabeled `7` column.
    - *Next fix*: Use `pdfplumber.extract_tables()` bounding boxes at index time to serialize PDF tables into explicit pipe-delimited Markdown with column headers (`| Course Code | Credits |`), removing column-alignment ambiguity for `<4B` models.
-3. **Failure 3 - `E05` (Score: `0.5`, Marks-to-Grades Table Row Shift for `81-90`)**:
-   - *What happened*: The assistant accurately defined `FR` (`Fail due to shortage of attendance requiring to repeat the course [PDF Page 21]`), but blended `91-100 AA/A+` and `81-90 AB/A` into `AA/A` due to flattened two-column PDF text layout.
-   - *Next fix*: Structured Markdown table serialization via `pdfplumber` plus a zero-LLM deterministic key-value table lookup pass for exact numeric range queries.
 
 ---
 

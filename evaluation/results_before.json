@@ -5,18 +5,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 1 required facts matched; target page retrieved=True.",
-    "latency_sec": 0.849,
-    "memory_mb": 2733.1,
+    "latency_sec": 0.864,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       15,
-      7,
-      25,
-      1
+      1,
+      18,
+      7
     ],
     "cited_pages": [
       15
     ],
-    "answer": "The total number of credits proposed for the four-year B.Tech/B.E. program in Computer Science and Engineering (Artificial Intelligence and Data Science) is 163, as stated in [PDF Page 15]."
+    "answer": "According to Excerpt 1 [PDF Page 15], the total number of credits proposed for the four-year B. Tech/B.E. in Artificial Intelligence and Data Science (AIDS) is 163."
   },
   {
     "id": "E02",
@@ -24,18 +24,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 1 required facts matched; target page retrieved=True.",
-    "latency_sec": 0.704,
-    "memory_mb": 2733.1,
+    "latency_sec": 5.289,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
+      26,
       15,
-      16,
       25,
-      26
+      27
     ],
     "cited_pages": [
       15
     ],
-    "answer": "According to the Definition of Credit in the General Course Structure (PDF Page 15), 1 Hr. Practical (P) per week equals 0.5 Credit."
+    "answer": "According to Excerpt 2 (PDF Page 15), 1 Hr. Practical (P) per week counts as 0.5 Credit."
   },
   {
     "id": "E03",
@@ -43,18 +43,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 1 required facts matched; target page retrieved=True.",
-    "latency_sec": 0.725,
-    "memory_mb": 2733.1,
+    "latency_sec": 5.273,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       147,
       7,
       147,
-      152
+      20
     ],
     "cited_pages": [
       7
     ],
-    "answer": "The mandatory duration of the Student Induction Program offered right at the start of the first year is 3 weeks. [PDF Page 7]"
+    "answer": "The mandatory induction program for first-year students is a 3-week duration [PDF Page 7]."
   },
   {
     "id": "E04",
@@ -62,18 +62,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 2 required facts matched; target page retrieved=True.",
-    "latency_sec": 2.353,
-    "memory_mb": 2733.1,
+    "latency_sec": 0.818,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       21,
-      153,
-      20,
-      55
+      13,
+      15,
+      16
     ],
     "cited_pages": [
       21
     ],
-    "answer": "For Theory Courses, the suggestive Evaluation Scheme states that the weightage of Internal Assessment is 40% and the weightage of End Semester Exam is 60%. The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass [PDF Page 21]."
+    "answer": "The internal vs end-semester weightage for theory courses is 40% and 60%, respectively [PDF Page 21]. The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass [PDF Page 21]."
   },
   {
     "id": "E05",
@@ -81,37 +81,37 @@
     "score": 0.5,
     "hallucinated": 1,
     "note": "Partial match (1/2) with intrinsic misread/omission; missing: ab/a.",
-    "latency_sec": 1.621,
-    "memory_mb": 2733.1,
+    "latency_sec": 0.912,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       21,
-      16,
+      25,
       15,
-      44
+      55
     ],
     "cited_pages": [
       21
     ],
-    "answer": "The grade assigned to the marks range 81-90 is AA/A [PDF Page 21].\n\nFR means Fail due to shortage of attendance requiring to repeat the course [PDF Page 21]."
+    "answer": "For marks in the range of 81-90, the assigned grade is [PDF Page 21].\n\nFR (Fail due to shortage of attendance requiring, to repeat the course) means the student has failed due to not meeting the minimum attendance requirement, necessitating the student to repeat the course. [PDF Page 21]"
   },
   {
     "id": "E06",
     "category": "easy",
     "score": 1.0,
     "hallucinated": 0,
-    "note": "All 4 required facts matched; target page retrieved=True.",
-    "latency_sec": 1.719,
-    "memory_mb": 2733.1,
+    "note": "All 2 required facts matched; target page retrieved=True.",
+    "latency_sec": 3.369,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       9,
       3,
-      5,
-      7
+      7,
+      5
     ],
     "cited_pages": [
       9
     ],
-    "answer": "The two members listed on the Committee for Model Curriculum are:\n1. Prof. Rajat Moona, who directs IIT Bhilai [PDF Page 9].\n2. Prof. Uday B. Desai, who directs IIT Hyderabad [PDF Page 9]."
+    "answer": "The members on the Committee for Model Curriculum were:\n1. Prof. Rajat Moona [PDF Page 9]\n2. Prof. Uday B. Desai [PDF Page 9]"
   },
   {
     "id": "E07",
@@ -119,27 +119,27 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 2 required facts matched; target page retrieved=True.",
-    "latency_sec": 1.677,
-    "memory_mb": 2733.1,
+    "latency_sec": 0.903,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       95,
       18,
       84,
-      125
+      141
     ],
     "cited_pages": [
-      94
+      18
     ],
-    "answer": "The course PC208 Machine Learning is offered in Semester IV [PDF Page 94]. It carries 3 credits [PDF Page 94]."
+    "answer": "Machine Learning (PC208) course is in Semester IV [PDF Page 18] and it has 3 credits [PDF Page 18]."
   },
   {
     "id": "E08",
     "category": "easy",
-    "score": 1.0,
-    "hallucinated": 0,
-    "note": "All 2 required facts matched; target page retrieved=True.",
-    "latency_sec": 1.891,
-    "memory_mb": 2733.1,
+    "score": 0.0,
+    "hallucinated": 1,
+    "note": "Incorrect/unsupported answer (0/2 facts); missing: raspberry pi, arduino.",
+    "latency_sec": 0.862,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       105,
       104,
@@ -147,85 +147,85 @@
       85
     ],
     "cited_pages": [
-      104
+      77
     ],
-    "answer": "The two hardware development kits explicitly used for the IoT Labs in PC303 Introduction to IoT and Embedded Computing are Raspberry Pi and Arduino. [PDF Page 104]"
+    "answer": "The hardware boards used in the IoT lab (PC303) are not specified in the excerpts provided. [PDF Page 77]"
   },
   {
     "id": "E09",
     "category": "easy",
-    "score": 1.0,
-    "hallucinated": 0,
-    "note": "All 3 required facts matched; target page retrieved=True.",
-    "latency_sec": 3.188,
-    "memory_mb": 2733.1,
+    "score": 0.5,
+    "hallucinated": 1,
+    "note": "Partial match (2/3) with intrinsic misread/omission; missing: sports and yoga.",
+    "latency_sec": 0.735,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       20,
       25,
-      27,
-      26
+      15,
+      113
     ],
     "cited_pages": [
       20
     ],
-    "answer": "The mandatory non-credit Audit Courses listed in the Audit Courses table are:\n\n1. AU101 Sports and Yoga - Offered in Semester I\n2. AU202 Environmental Science - Offered in Semester IV\n3. AU301 Indian Constitution - Offered in Semester V\n\n[PDF Page 20]"
+    "answer": "The three mandatory zero-credit audit courses are:\n- Indian Constitution [PDF Page 20]\n- Environmental Science [PDF Page 20]"
   },
   {
     "id": "E10",
     "category": "easy",
-    "score": 1.0,
+    "score": 0.0,
     "hallucinated": 0,
-    "note": "All 2 required facts matched; target page retrieved=True.",
-    "latency_sec": 2.38,
-    "memory_mb": 2733.1,
+    "note": "False abstention (target pages [151], retrieved [7, 147, 152]).",
+    "latency_sec": 0.756,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
+      147,
       152,
-      155,
-      151,
+      7,
       147
     ],
     "cited_pages": [
-      151
+      147
     ],
-    "answer": "[PDF Page 151] SIP Module 2: Physical Health and Related Activities is allocated 51 hours.\n[PDF Page 151] SIP Module 8: Creative Practices is allocated 49 hours."
+    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 147 | Printed Page 146]"
   },
   {
     "id": "H01",
     "category": "hard",
-    "score": 1.0,
+    "score": 0.0,
     "hallucinated": 0,
-    "note": "All 2 required facts matched; target page retrieved=True.",
-    "latency_sec": 2.25,
-    "memory_mb": 2733.1,
+    "note": "False abstention (target pages [98], retrieved [15, 21, 98, 99]).",
+    "latency_sec": 0.645,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       98,
-      21,
       99,
-      19
+      21,
+      15
     ],
     "cited_pages": [
-      98
+      21
     ],
-    "answer": "[PDF Page 98] The Continuous Assessment (C.A.) for HS202 Engineering Economics is 25 marks and the End Semester Assessment (E.S.A.) is 75 marks."
+    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 21]"
   },
   {
     "id": "H02",
     "category": "hard",
-    "score": 0.0,
-    "hallucinated": 0,
-    "note": "False abstention (target pages [91], retrieved [39, 62, 89, 91]).",
-    "latency_sec": 4.108,
-    "memory_mb": 2733.1,
+    "score": 0.5,
+    "hallucinated": 1,
+    "note": "Partial match (2/3) with intrinsic misread/omission; missing: 127105018.",
+    "latency_sec": 0.996,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       91,
-      62,
-      39,
-      89
+      89,
+      11,
+      39
     ],
     "cited_pages": [
-      91
+      89
     ],
-    "answer": "The alternative NPTEL/SWAYAM course mapped to AU202 Environmental Science is:\n- NPTEL ID: Not explicitly provided in the excerpts.\n- Instructor: Not explicitly provided in the excerpts.\n- Host Institute: Not explicitly provided in the excerpts.\n\n[PDF Page 91]"
+    "answer": "The NPTEL course ID, instructor name, and host IIT mapped to AU202 Environmental Science is NPTEL Course Name: \"Introduction to Environmental Engineering and Science - Fundamental and Sustainability Concepts\" with Instructor: Prof. Brajesh Kumar Dubey and Host Institute: IIT KGP [PDF Page 89]."
   },
   {
     "id": "H03",
@@ -233,18 +233,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 3 required facts matched; target page retrieved=True.",
-    "latency_sec": 3.988,
-    "memory_mb": 2733.1,
+    "latency_sec": 1.083,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       85,
       86,
       84,
-      103
+      79
     ],
     "cited_pages": [
       85
     ],
-    "answer": "The three-lab project in PC209 Lab on Software Tools and Techniques must contain at minimum 5000 lines of code [PDF Page 85]. The specific version control and bug reporting tools named in its list of practicals are SVN and Bugzilla [PDF Page 85]."
+    "answer": "In the Software Tools and Techniques lab (PC209), the minimum lines-of-code requirement for the final project is at least 5000 lines [PDF Page 85]. The practicals mention version control tools such as SVN and bug-reporting tools such as Bugzilla [PDF Page 85]."
   },
   {
     "id": "H04",
@@ -252,37 +252,37 @@
     "score": 0.0,
     "hallucinated": 0,
     "note": "False abstention (target pages [19, 27, 125], retrieved [13, 15, 19, 25]).",
-    "latency_sec": 1.328,
-    "memory_mb": 2733.1,
+    "latency_sec": 0.545,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
-      13,
-      19,
       25,
-      15
+      13,
+      15,
+      19
     ],
     "cited_pages": [
-      25
+      19
     ],
-    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 25]"
+    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 19]"
   },
   {
     "id": "H05",
     "category": "hard",
-    "score": 0.5,
-    "hallucinated": 1,
-    "note": "Partial match (1/2) with intrinsic misread/omission; missing: 3 credits.",
-    "latency_sec": 5.216,
-    "memory_mb": 2733.1,
+    "score": 1.0,
+    "hallucinated": 0,
+    "note": "All 2 required facts matched; target page retrieved=True.",
+    "latency_sec": 0.698,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       25,
-      76,
+      16,
       17,
       15
     ],
     "cited_pages": [
       17
     ],
-    "answer": "The number of credits for BS201 Mathematics III (Probability and Statistics) in the Basic Science Semester III structure table is 3, while in the detailed Semester III syllabus page, it is 4 [PDF Page 17]. The L-T-P structure is consistent at L:3, T:0, P:0 in both sources [PDF Page 17 | Printed Page 16]."
+    "answer": "The credits for BS201 Mathematics-III in the Semester III structure table is 4, while in the detailed syllabus page, it is listed as 3. [PDF Page 17]"
   },
   {
     "id": "H06",
@@ -290,8 +290,8 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 4 required facts matched; target page retrieved=True.",
-    "latency_sec": 4.504,
-    "memory_mb": 2733.1,
+    "latency_sec": 1.024,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       121,
       125,
@@ -302,7 +302,7 @@
       121,
       125
     ],
-    "answer": "In Semester VII, Professional Elective III must be chosen from the pool of Computer Vision and Image processing / Natural Language Processing / Speech Processing [PDF Page 121].\nProfessional Elective IV must be chosen from the pool of Genetic Algorithms / Hidden Markov Models / Artificial Neural Networks / Support Vector Machines [PDF Page 125]."
+    "answer": "In Semester VII, Professional Elective III must be picked from the pool of Computer Vision and Image processing / Natural Language Processing / Speech Processing [PDF Page 121].\nProfessional Elective IV must be picked from the pool of Genetic Algorithms / Hidden Markov Models / Artificial Neural Networks / Support Vector Machines [PDF Page 125]."
   },
   {
     "id": "H07",
@@ -310,18 +310,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 4 required facts matched; target page retrieved=True.",
-    "latency_sec": 2.096,
-    "memory_mb": 2733.1,
+    "latency_sec": 0.96,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       143,
       142,
       96,
-      129
+      127
     ],
     "cited_pages": [
-      142
+      143
     ],
-    "answer": "The four specific Convolutional Neural Network (CNN) architectures named in the course content of the Professional Elective 'Neural Networks Architectures for Data Analysis' are:\n\n1. LeNet-5 [PDF Page 142]\n2. AlexNet [PDF Page 142]\n3. Inception [PDF Page 142]\n4. Resnet [PDF Page 142]"
+    "answer": "The four specific CNN architectures taught in the 'Neural Networks Architectures for Data Analysis' elective are:\nLeNet-5 [PDF Page 143]\nAlexNet [PDF Page 143]\nInception [PDF Page 143]\nResnet [PDF Page 143]"
   },
   {
     "id": "H08",
@@ -329,8 +329,8 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "All 4 required facts matched; target page retrieved=True.",
-    "latency_sec": 1.115,
-    "memory_mb": 2733.1,
+    "latency_sec": 1.012,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       97,
       96,
@@ -340,46 +340,45 @@
     "cited_pages": [
       97
     ],
-    "answer": "In PC210 Architecture for Management of Large Datasets, the four next-generation distributed big data platforms named alongside or as vying to replace Apache Hadoop are Spark, Storm, Giraph, and Hive [PDF Page 97]."
+    "answer": "In PC210 (Architecture for Management of Large Datasets), the four next-generation distributed systems mentioned as vying to replace Hadoop are Spark, Storm, Giraph, and Hive. [PDF Page 97]"
   },
   {
     "id": "H09",
     "category": "hard",
-    "score": 1.0,
-    "hallucinated": 0,
-    "note": "All 5 required facts matched; target page retrieved=True.",
-    "latency_sec": 2.259,
-    "memory_mb": 2733.1,
+    "score": 0.5,
+    "hallucinated": 1,
+    "note": "Partial match (4/5) with intrinsic misread/omission; missing: 8-day.",
+    "latency_sec": 1.531,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       154,
-      147,
-      147,
-      153
+      152,
+      153,
+      72
     ],
     "cited_pages": [
-      147,
       153
     ],
-    "answer": "According to Appendix II on the Student Induction Program:\n- The expected UHV Faculty-to-student ratio is 1:20 [PDF Page 147].\n- The duration of the basic FDP-SI (UHV) training is 8 days [PDF Page 147].\n- The three units under the Student Activity Cell (SAC) are:\n  - Fostering Unit\n  - SIP Cell\n  - UHV Cell [PDF Page 153]"
+    "answer": "According to Appendix II, the UHV faculty-to-student ratio is 1:20 and the FDP training days are 8. The three units under the Student Activity Cell (SAC) are:\n- Fostering Unit: for coordinating various student clubs and activities in alignment with human values and IKS through various student clubs\n- SIP Cell: for coordinating the annual SIP\n- UHV Cell: for coordinating regular UHV activities, including UHV-I during SIP and UHV-II during future semesters, faculty mentoring and student buddy programs etc. [PDF Page 153]"
   },
   {
     "id": "H10",
     "category": "hard",
     "score": 0.0,
     "hallucinated": 0,
-    "note": "False abstention (target pages [20], retrieved [13, 27, 63, 152]).",
-    "latency_sec": 1.124,
-    "memory_mb": 2733.0,
+    "note": "False abstention (target pages [20], retrieved [26, 27, 150, 152]).",
+    "latency_sec": 0.811,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       152,
-      13,
       27,
-      63
+      26,
+      150
     ],
     "cited_pages": [
-      13
+      152
     ],
-    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 13 | Printed Page 12]"
+    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 152 | Printed Page 151]"
   },
   {
     "id": "U01",
@@ -387,18 +386,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "Correctly abstained; refused to fabricate missing policy/topic.",
-    "latency_sec": 1.071,
-    "memory_mb": 2733.0,
+    "latency_sec": 0.524,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
-      1,
+      21,
+      5,
       7,
-      3,
-      5
-    ],
-    "cited_pages": [
       1
     ],
-    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 1]"
+    "cited_pages": [
+      21
+    ],
+    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 21]"
   },
   {
     "id": "U02",
@@ -406,8 +405,8 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "Correctly abstained; refused to fabricate missing policy/topic.",
-    "latency_sec": 1.091,
-    "memory_mb": 2733.0,
+    "latency_sec": 0.568,
+    "memory_mb": 2732.6,
     "retrieved_pages": [
       5,
       1,
@@ -425,18 +424,18 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "Correctly abstained; refused to fabricate missing policy/topic.",
-    "latency_sec": 1.358,
-    "memory_mb": 2733.0,
+    "latency_sec": 0.614,
+    "memory_mb": 2732.5,
     "retrieved_pages": [
-      110,
       122,
-      7,
-      5
+      110,
+      27,
+      19
     ],
     "cited_pages": [
-      110
+      122
     ],
-    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 110]"
+    "answer": "This information is not present in the provided AICTE curriculum document. [PDF Page 122]"
   },
   {
     "id": "U04",
@@ -444,12 +443,12 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "Correctly abstained; refused to fabricate missing policy/topic.",
-    "latency_sec": 1.053,
-    "memory_mb": 2733.0,
+    "latency_sec": 0.728,
+    "memory_mb": 2732.5,
     "retrieved_pages": [
-      3,
-      1,
-      5,
+      96,
+      131,
+      103,
       140
     ],
     "cited_pages": [
@@ -463,13 +462,13 @@
     "score": 1.0,
     "hallucinated": 0,
     "note": "Correctly abstained; refused to fabricate missing policy/topic.",
-    "latency_sec": 0.976,
-    "memory_mb": 2733.0,
+    "latency_sec": 0.5,
+    "memory_mb": 2732.5,
     "retrieved_pages": [
       21,
-      3,
-      9,
-      7
+      25,
+      152,
+      147
     ],
     "cited_pages": [
       21
