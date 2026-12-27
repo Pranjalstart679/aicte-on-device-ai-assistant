@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/audit_log.jsonl
+data/benchmark_audit_log.jsonl
+.streamlit/
+Reducate.ai Assignment Book.pdf
+docs/Video_Pitch_and_Interview_Guide.md
+
